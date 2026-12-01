@@ -114,6 +114,7 @@ class ResultCategory(object):
             'U14': 4,
             'U12': 5,
             'U10': 6,
+            'Junior': 2,
         }
         return (
             self.county,
