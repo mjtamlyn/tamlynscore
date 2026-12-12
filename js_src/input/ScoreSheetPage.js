@@ -13,7 +13,7 @@ import ScoreSheet, { byDozen } from './ScoreSheet';
 
 const ScoreSheetPage = ({ scoreApi, showHeaders = true }) => {
     const { isPending, isError, data, error } = useQuery({
-        queryKey: ['scoreSheet'],
+        queryKey: ['scoreSheet', scoreApi],
         queryFn: async () => {
             const response = await fetch(scoreApi);
             if (!response.ok || response.status !== 200) {
