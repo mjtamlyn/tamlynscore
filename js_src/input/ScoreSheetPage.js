@@ -2,7 +2,8 @@ import React from 'react';
 
 import { ErrorBoundary } from 'react-error-boundary';
 
-import useQuery from '../utils/useQuery';
+import { useQuery } from '@tanstack/react-query';
+
 import { CompetitionContext } from '../context/CompetitionContext';
 import ErrorState from '../utils/ErrorState';
 import Spinner from '../utils/Spinner';
@@ -11,14 +12,28 @@ import ScoreSheet, { byDozen } from './ScoreSheet';
 
 
 const ScoreSheetPage = ({ scoreApi, showHeaders = true }) => {
-    const [data, loading] = useQuery(scoreApi);
+    const { isPending, isError, data, error } = useQuery({
+        queryKey: ['scoreSheet'],
+        queryFn: async () => {
+            const response = await fetch(scoreApi);
+            if (!response.ok || response.status !== 200) {
+                throw new Error('ScoreSheet API failed');
+            }
+            return response.json();
+        },
+        refetchInterval: 10 * 1000,  // 3 seconds
+    });
 
-    if (loading) {
+    if (isPending) {
         return (
             <div className="loading">
                 <Spinner />
             </div>
         );
+    }
+
+    if (isError) {
+        return <ErrorState error={ error } />;
     }
 
     const score = data.score;
