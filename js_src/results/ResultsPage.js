@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
 import { ErrorBoundary } from 'react-error-boundary';
+import { useQuery } from '@tanstack/react-query';
 import { useMediaQuery } from 'react-responsive';
 
-import useQuery from '../utils/useQuery';
 import ErrorState from '../utils/ErrorState';
 import Spinner from '../utils/Spinner';
 
@@ -12,17 +12,32 @@ import ResultList from './ResultList';
 
 
 const ResultsPage = ({ resultsApi }) => {
-    const [data, loading] = useQuery(resultsApi);
     const isNarrow = useMediaQuery({ query: '(max-width: 950px)' });
     const [selectedCategory, setSelectedCategory] = useState(null);
     const [navOpen, setNavOpen] = useState(true);
 
-    if (loading) {
+    const { isPending, isError, data, error } = useQuery({ 
+        queryKey: ['results'],
+        queryFn: async () => {
+            const response = await fetch(resultsApi);
+            if (!response.ok || response.status !== 200) {
+                throw new Error('Results API failed');
+            }
+            return response.json();
+        },
+        refetchInterval: 10 * 1000,  // 10 seconds
+    });
+
+    if (isPending) {
         return (
             <div className="loading">
                 <Spinner />
             </div>
         );
+    }
+
+    if (isError) {
+        return <ErrorState error={ error } />;
     }
 
     const title = data.resultsStatus.leaderboard ? 'Leaderboard' : 'Results';
