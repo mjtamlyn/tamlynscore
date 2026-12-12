@@ -57,6 +57,15 @@ table.table
     @include fa.fa-icon()
     content: fa.fa-content(fa.$var-table)
 
+  &--verify
+    tr.incomplete
+      background-color: colors.$bg
+
+      td
+        padding: 3px
+        font-style: italic
+
+
 // H2H
 table.h2h
   max-width: 400px
