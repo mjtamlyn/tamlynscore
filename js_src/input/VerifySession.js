@@ -39,10 +39,10 @@ const VerifySession = ({ session }) => {
                     <th>Score</th>
                     { resultsOptions.hasHits && <th>Hits</th> }
                     { resultsOptions.hasElevens && <th>11s</th> }
-                    { resultsOptions.hasXs && !archer.score.round.resultsOptions.xsAre10s && <th>Xs</th> }
+                    { resultsOptions.hasXs && !resultsOptions.xsAre10s && <th>Xs</th> }
                     { resultsOptions.hasGolds && resultsOptions.gold9s && <th>Golds</th> }
                     { resultsOptions.hasGolds && !resultsOptions.gold9s && <th>10s</th> }
-                    { resultsOptions.hasXs && archer.score.round.resultsOptions.xsAre10s && <th>Xs</th> }
+                    { resultsOptions.hasXs && resultsOptions.xsAre10s && <th>Xs</th> }
                 </tr>
             </thead>
             <tbody>
