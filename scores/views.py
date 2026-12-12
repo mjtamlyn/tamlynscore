@@ -261,12 +261,33 @@ class InputApi(TargetListApi):
 
     def get_json_data(self, entry, target):
         data = super().get_json_data(entry)
-        data['arrows'] = serializers.score(
-            competition=self.competition,
-            entry=entry.competition_entry,
-            score=target.score,
-        )['arrows']
+        data['score'] = {
+            'arrows': serializers.score(
+                competition=self.competition,
+                entry=entry.competition_entry,
+                score=target.score,
+            )['arrows'],
+            'round': serializers.round_shot(entry.session_round, entry.session_round.session),
+        }
+        data['scoresheetLink'] = self.request.build_absolute_uri(reverse(
+            'score_sheet',
+            kwargs={
+                'score_id': target.score.id,
+                'slug': self.competition.slug,
+            },
+        ))
+        data['scoresheetApi'] = self.request.build_absolute_uri(reverse(
+            'score_sheet_api',
+            kwargs={
+                'score_id': target.score.id,
+                'slug': self.competition.slug,
+            },
+        ))
         return data
+
+    def add_unallocated_entries(self, target_list):
+        for details in target_list.values():
+            details['entries_json'] = []
 
     def handle_action(self, data):
         raise self.UnknownAction('No actions available yet')
