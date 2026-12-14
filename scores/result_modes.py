@@ -216,7 +216,7 @@ class BaseResultMode(object):
 
     def get_section_for_round(self, round, scoring_type, competition, label=None, is_team=False):
         headers = ['Pl.'] + self.get_main_headers(competition)
-        if competition.has_juniors or not competition.split_categories_on_agb_age and not is_team:
+        if competition.has_juniors or (competition.has_agb_age_groups and not competition.split_categories_on_agb_age and not is_team):
             headers += ['Age']
         if competition.has_novices and not is_team:
             headers += ['']
