@@ -27,7 +27,7 @@ const ArcherRow = ({ target, archer, bossEnd, showQr }) => {
                         <a className="btn edit btn-small" onClick={ menuToggle }>Edit</a>
                         { menuOpen && <div className="edit-menu" id={ `edit-menu-${ archer.id }` }>
                             <a className="edit-menu-item" href={ archer.entryEditLink }>Edit entry</a>
-                            <a className="edit-menu-item" href={ archer.entryEditLink }>Edit archer</a>
+                            <a className="edit-menu-item" href={ archer.archerEditLink }>Edit archer</a>
                         </div> }
                     </div>
                 </div>
